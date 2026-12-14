@@ -508,48 +508,38 @@
                 background: #c8ab6d;
             }
 
+            #ssHero .ss-hero-copy .ss-atom,
             #ssHero .ss-hero-flourish {
                 opacity: 0;
-                transform: scale(0.35);
-                transform-origin: 50% 50%;
-            }
-
-            #ssHero .ss-bloom {
-                display: inline-block;
-                opacity: 0;
-                transform: scale(0.12);
-                transform-origin: 50% 70%;
-                will-change: transform, opacity, filter;
             }
 
             .wei-revealed #ssHero .ss-hero-flourish:not(.ss-hero-flourish--end) {
-                animation: ssBloom 1.15s cubic-bezier(0.16, 1.25, 0.32, 1) 0.12s both;
+                animation: ssHeroFade 2.1s ease 0.2s forwards;
+            }
+
+            .wei-revealed #ssHero .ss-hero-kicker .ss-atom {
+                animation: ssHeroFade 2.2s ease 0.55s forwards;
+            }
+
+            .wei-revealed #ssHero .ss-hero-names .ss-atom {
+                animation: ssHeroFade 2.4s ease 1.05s forwards;
+            }
+
+            .wei-revealed #ssHero .ss-hero-weds .ss-atom {
+                animation: ssHeroFade 2.2s ease 1.7s forwards;
+            }
+
+            .wei-revealed #ssHero .ss-hero-names-b .ss-atom {
+                animation: ssHeroFade 2.4s ease 2.25s forwards;
             }
 
             .wei-revealed #ssHero .ss-hero-flourish--end {
-                animation: ssBloom 1.15s cubic-bezier(0.16, 1.25, 0.32, 1) 0.85s both;
+                animation: ssHeroFade 2.1s ease 2.9s forwards;
             }
 
-            .wei-revealed #ssHero .ss-bloom {
-                animation: ssBloom 1.05s cubic-bezier(0.16, 1.35, 0.32, 1) var(--d, 0.4s) both;
-            }
-
-            @keyframes ssBloom {
-                0% {
-                    opacity: 0;
-                    transform: scale(0.08);
-                    filter: blur(7px);
-                }
-                58% {
-                    opacity: 1;
-                    transform: scale(1.16);
-                    filter: blur(0);
-                }
-                100% {
-                    opacity: 1;
-                    transform: scale(1);
-                    filter: none;
-                }
+            @keyframes ssHeroFade {
+                0%   { opacity: 0; }
+                100% { opacity: 1; }
             }
 
             #ssHero .ss-scroll-label .ss-atom {
@@ -661,8 +651,8 @@
                 #ssHero .ss-hero-garden,
                 #ssHero .ss-hero-frame,
                 #ssHero .ss-hero-scroll { opacity: 1; transform: none; transition: none; }
-                #ssHero .ss-hero-copy .ss-atom, #ssHero .ss-hero-flourish, #ssHero .ss-bloom, #ssHero .ss-fadein,
-                #weiTapLabel, #weiTapWrap, .wei-chevron { opacity: 1; transform: none; filter: none; animation: none !important; }
+                #ssHero .ss-hero-copy .ss-atom, #ssHero .ss-hero-flourish, #ssHero .ss-fadein,
+                #weiTapLabel, #weiTapWrap, .wei-chevron { opacity: 1; animation: none !important; }
                 #ssHero .ss-scroll-vector,
                 #ssHero .ss-scroll-dot,
                 #ssHero .ss-scroll-arrow { animation: none; opacity: 1; }
@@ -1048,48 +1038,6 @@
                 </div>
             </div>
         </section>
-
-        <script>
-            (function() {
-                var names = document.querySelectorAll('#ssHero .ss-hero-names .ss-atom, #ssHero .ss-hero-names-b .ss-atom, #ssHero .ss-hero-kicker .ss-atom');
-                var words = document.querySelectorAll('#ssHero .ss-hero-weds .ss-atom');
-
-                function bloomDelay() {
-                    return (0.18 + Math.random() * 1.05).toFixed(3) + 's';
-                }
-
-                function wrapLetters(el) {
-                    var html = '';
-                    Array.prototype.forEach.call(el.childNodes, function(node) {
-                        if (node.nodeType === 1 && node.tagName === 'BR') {
-                            html += '<br>';
-                            return;
-                        }
-                        var text = node.textContent || '';
-                        for (var i = 0; i < text.length; i++) {
-                            var ch = text[i];
-                            if (ch === ' ') {
-                                html += ' ';
-                                continue;
-                            }
-                            html += '<span class="ss-bloom" style="--d:' + bloomDelay() + '">' + ch + '</span>';
-                        }
-                    });
-                    el.innerHTML = html;
-                }
-
-                Array.prototype.forEach.call(names, wrapLetters);
-                Array.prototype.forEach.call(words, function(el) {
-                    var text = el.textContent;
-                    el.textContent = '';
-                    var span = document.createElement('span');
-                    span.className = 'ss-bloom';
-                    span.style.setProperty('--d', bloomDelay());
-                    span.textContent = text;
-                    el.appendChild(span);
-                });
-            })();
-        </script>
 
         <script>
             /* keep the hero video playing at all times — browsers pause muted
