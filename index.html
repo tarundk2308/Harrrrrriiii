@@ -616,7 +616,7 @@
             #ssHero .ss-quote-script {
                 font-family: 'Hurricane', cursive;
                 font-weight: 400;
-                font-size: clamp(68px, 18vw, 108px);
+                font-size: clamp(56px, 15vw, 88px);
                 line-height: 0.9;
                 margin-top: 0.06em;
                 transform: rotate(-3deg);
@@ -1267,9 +1267,25 @@
 
             #ssCountdown {
                 width: min(100%, 420px);
-                margin: clamp(28px, 5svh, 46px) auto 0;
+                margin: 0 auto;
                 display: grid;
                 grid-template-columns: repeat(4, 1fr);
+                max-height: 0;
+                opacity: 0;
+                overflow: hidden;
+                visibility: hidden;
+                pointer-events: none;
+                transform: translateY(10px);
+                transition: opacity .7s ease .12s, transform .75s var(--ease-out) .12s, max-height .7s ease, margin .7s ease, visibility 0s linear .7s;
+            }
+            #ssSaveDate.ss-revealed #ssCountdown {
+                max-height: 160px;
+                margin-top: clamp(28px, 5svh, 46px);
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+                transform: none;
+                transition: opacity .7s ease .12s, transform .75s var(--ease-out) .12s, max-height .7s ease, margin .7s ease, visibility 0s;
             }
             #ssCountdown .time-block + .time-block {
                 background: linear-gradient(transparent, #c5a364, transparent) left center / 1px 86% no-repeat;
@@ -1288,7 +1304,7 @@
             }
             @media (prefers-reduced-motion: reduce) {
                 .ss-hint-finger { animation: none; }
-                #ssScratchCanvas, #ssRevealHint { transition: none; }
+                #ssScratchCanvas, #ssRevealHint, #ssCountdown { transition: none; }
             }
         </style>
         <div id="ssSaveDate">
@@ -1308,7 +1324,7 @@
                 </div>
             </div>
 
-            <div id="ssCountdown" role="timer" aria-label="Time until the wedding">
+            <div id="ssCountdown" role="timer" aria-label="Time until the wedding" aria-hidden="true">
                 <div class="time-block">
                     <div class="number" id="days">00</div>
                     <div class="label">Days</div>
@@ -1420,6 +1436,8 @@
                 canvas.tabIndex = -1;
                 canvas.setAttribute('aria-hidden', 'true');
                 wrap.querySelector('.ss-sd-revealed-content').removeAttribute('aria-hidden');
+                var countdown = document.getElementById('ssCountdown');
+                if (countdown) countdown.removeAttribute('aria-hidden');
                 document.dispatchEvent(new CustomEvent('ss:date-revealed'));
             }
 
