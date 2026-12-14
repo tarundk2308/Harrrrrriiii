@@ -258,12 +258,13 @@
             }
 
             /* ================================================================
-               HERO — centred mandap artboard with names in the cream band
+               HERO — names on cream paper, with the same watercolor garden
+               as the celebrations below
                ================================================================ */
             #ssHero .ss-hero-cover {
                 position: relative;
                 background-color: #f9f0e0;
-                /* Snap: first stop — the arch frame fills the screen */
+                overflow: hidden;
                 scroll-snap-align: start;
                 scroll-snap-stop: always;
                 min-height: 100svh;
@@ -271,6 +272,112 @@
                 flex-direction: column;
                 align-items: center;
                 justify-content: center;
+                padding: 28px 22px 22px;
+            }
+
+            #ssHero .ss-hero-garden {
+                position: absolute;
+                inset: 0;
+                z-index: 0;
+                pointer-events: none;
+                opacity: 0;
+                transition: opacity 1.45s cubic-bezier(0.22, 0.61, 0.36, 1) 0.05s;
+            }
+
+            .wei-revealed #ssHero .ss-hero-garden {
+                opacity: 1;
+            }
+
+            #ssHero .ss-hero-wash {
+                position: absolute;
+                width: 78%;
+                height: auto;
+                object-fit: contain;
+                pointer-events: none;
+                filter: blur(10px) saturate(1.15);
+                mix-blend-mode: multiply;
+            }
+
+            #ssHero .ss-hero-wash--gold {
+                top: -22%;
+                left: -16%;
+                width: 56%;
+                opacity: 0.2;
+            }
+
+            #ssHero .ss-hero-wash--blush {
+                bottom: -26%;
+                right: -14%;
+                width: 52%;
+                opacity: 0.18;
+            }
+
+            #ssHero .ss-hero-wash--sky {
+                top: -10%;
+                right: -20%;
+                width: 40%;
+                opacity: 0.1;
+                filter: blur(18px) saturate(0.85);
+            }
+
+            /* keep the names on clear cream, washes living at the edges */
+            #ssHero .ss-hero-garden::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background:
+                    radial-gradient(ellipse 62% 52% at 50% 46%, rgba(249, 240, 224, 0.96) 0%, rgba(249, 240, 224, 0.78) 40%, transparent 76%);
+            }
+
+            #ssHero .ss-hero-margin {
+                position: absolute;
+                inset: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+                border: 1px solid rgba(200, 171, 109, 0.55);
+                pointer-events: none;
+            }
+
+            #ssHero .ss-hero-margin::before {
+                content: '';
+                position: absolute;
+                inset: 5px;
+                border: 1px solid rgba(200, 171, 109, 0.28);
+            }
+
+            #ssHero .ss-hero-sprig {
+                position: absolute;
+                width: min(26vw, 150px);
+                height: auto;
+                overflow: visible;
+            }
+
+            #ssHero .ss-hero-sprig--tl { top: 22px; left: 8px; }
+            #ssHero .ss-hero-sprig--tr { top: 22px; right: 8px; transform: scaleX(-1); }
+            #ssHero .ss-hero-sprig--bl { bottom: 18px; left: 8px; transform: scaleY(-1); }
+            #ssHero .ss-hero-sprig--br { bottom: 18px; right: 8px; transform: scale(-1); }
+
+            #ssHero .ss-hero-flourish {
+                display: block;
+                width: min(68%, 220px);
+                height: auto;
+                margin: 0 auto 18px;
+                overflow: visible;
+            }
+
+            #ssHero .ss-hero-flourish--end {
+                margin: 18px auto 0;
+            }
+
+            @media (max-width: 520px) {
+                #ssHero .ss-hero-sprig { width: 96px; }
+                #ssHero .ss-hero-sprig--tl,
+                #ssHero .ss-hero-sprig--tr { top: 16px; }
+                #ssHero .ss-hero-sprig--bl,
+                #ssHero .ss-hero-sprig--br { bottom: 12px; }
+            }
+
+            @media (max-height: 740px) {
+                #ssHero .ss-hero-sprig { width: 78px; }
+                #ssHero .ss-hero-cover { padding-top: 18px; padding-bottom: 12px; }
             }
             /* Second snap stop — the quote/parents tail section */
             #ssHero .ss-hero-tail {
@@ -280,10 +387,10 @@
 
             #ssHero .ss-hero-frame {
                 position: relative;
-                width: min(100%, 600px, max(360px, 55svh));
+                z-index: 3;
+                width: min(100%, 640px);
                 container-type: inline-size;
                 margin: 0 auto;
-                aspect-ratio: 504 / 819;   /* matches the new frame artwork */
                 opacity: 0;
                 transform: translateY(14px);
                 transition: opacity 1.35s cubic-bezier(0.22, 0.61, 0.36, 1) 0.12s,
@@ -295,30 +402,26 @@
                 transform: translateY(0);
             }
 
-            #ssHero .ss-hero-art {
-                display: block;
+            #ssHero .ss-hero-petals {
+                position: absolute;
+                inset: 0;
                 width: 100%;
                 height: 100%;
-                object-fit: fill;    /* fill so the full frame border shows */
+                pointer-events: none;
+                z-index: 2;
             }
 
-            /* ---- copy sits inside the arch opening ----
-               The arch inner area starts ~14% from top, is widest ~25–75% from
-               left and extends to ~72% from top. We centre vertically within
-               the arch (roughly 20–68% from top) using flex. */
             #ssHero .ss-hero-copy {
-                position: absolute;
-                top: 24%;
-                bottom: 24%;   /* keeps copy clear of the elephants / water */
-                left: 18%;
-                right: 18%;
+                position: relative;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 justify-content: center;
                 text-align: center;
                 z-index: 3;
-                gap: 2px;
+                gap: 0;
+                width: 100%;
+                padding: 0 12px;
             }
 
             #ssHero .ss-hero-scroll {
@@ -326,9 +429,8 @@
                 flex-direction: column;
                 align-items: center;
                 width: 100%;
-                margin: 18px auto 0;
-                position: static;
-                left: auto;
+                margin: clamp(22px, 4svh, 36px) auto 0;
+                position: relative;
                 z-index: 3;
                 gap: 4px;
                 opacity: 0;
@@ -358,13 +460,13 @@
 
             #ssHero .ss-hero-kicker .ss-atom {
                 color: #9b6e2a;
-                font-size: clamp(10px, 3cqw, 15px);
+                font-size: clamp(11px, 2.6cqw, 14px);
                 font-family: 'Marcellus', Georgia, serif;
-                letter-spacing: 0.24em;
-                text-indent: 0.24em;
+                letter-spacing: 0.28em;
+                text-indent: 0.28em;
                 text-transform: uppercase;
                 line-height: 1.4;
-                margin: 0 0 8px;
+                margin: 0 0 16px;
             }
 
             #ssHero .ss-hero-names,
@@ -376,13 +478,12 @@
             #ssHero .ss-hero-names .ss-atom,
             #ssHero .ss-hero-names-b .ss-atom {
                 color: var(--wine);
-                font: 500 clamp(24px, 8.5vw, 46px)/1.04 var(--display);
-                font-size: min(8.5cqw, 48px);
+                font: 500 clamp(36px, 10.4cqw, 68px)/1.02 var(--display);
                 margin: 0;
             }
 
             #ssHero .ss-hero-weds {
-                margin: 8px 0;
+                margin: 16px 0;
             }
 
             #ssHero .ss-hero-weds .ss-atom {
@@ -518,6 +619,7 @@
             }
 
             @media (prefers-reduced-motion: reduce) {
+                #ssHero .ss-hero-garden,
                 #ssHero .ss-hero-frame,
                 #ssHero .ss-hero-scroll { opacity: 1; transform: none; transition: none; }
                 #ssHero .ss-hero-copy .ss-atom, #ssHero .ss-fadein,
@@ -761,14 +863,125 @@
         <!-- ==================== HERO ==================== -->
         <section id="ssHero">
             <div class="ss-hero-cover">
+                <div class="ss-hero-garden" aria-hidden="true">
+                    <img class="ss-hero-wash ss-hero-wash--gold" src="/image/watercolor-yellow.png" alt="">
+                    <img class="ss-hero-wash ss-hero-wash--blush" src="/image/watercolor-bg.jpg" alt="">
+                    <img class="ss-hero-wash ss-hero-wash--sky" src="/image/watercolor-blue.png" alt="">
+                    <div class="ss-hero-margin"></div>
+                    <svg class="ss-hero-sprig ss-hero-sprig--tl" viewBox="0 0 160 160" fill="none">
+                        <path d="M16 146C46 120 64 88 112 40" stroke="#8d9d7c" stroke-width="1.15" stroke-linecap="round"/>
+                        <path d="M44 118c-12-8-20-4-16 8 6-1 12-4 16-8z" fill="#a8b896"/>
+                        <path d="M68 92c-12-6-16 2-8 10 6-2 10-6 8-10z" fill="#8fA07e"/>
+                        <path d="M90 66c-8-12-18-8-12 4 6 1 10 0 12-4z" fill="#b7c4a6"/>
+                        <g transform="translate(116 36)">
+                            <ellipse rx="5" ry="8.2" fill="#e7b8c2" transform="translate(0 -1.4)"/>
+                            <ellipse rx="5" ry="8.2" fill="#f3cdd4" transform="rotate(60) translate(0 -1.4)"/>
+                            <ellipse rx="5" ry="8.2" fill="#e7b8c2" transform="rotate(120) translate(0 -1.4)"/>
+                            <ellipse rx="5" ry="8.2" fill="#f3cdd4" transform="rotate(180) translate(0 -1.4)"/>
+                            <ellipse rx="5" ry="8.2" fill="#e8bcc6" transform="rotate(240) translate(0 -1.4)"/>
+                            <ellipse rx="5" ry="8.2" fill="#f0c6ce" transform="rotate(300) translate(0 -1.4)"/>
+                            <circle r="3.1" fill="#d4b06a"/>
+                        </g>
+                        <circle cx="34" cy="128" r="2.2" fill="#e7b8c2"/>
+                        <circle cx="76" cy="80" r="1.5" fill="#d4b06a"/>
+                    </svg>
+                    <svg class="ss-hero-sprig ss-hero-sprig--tr" viewBox="0 0 160 160" fill="none">
+                        <path d="M16 146C46 120 64 88 112 40" stroke="#8d9d7c" stroke-width="1.15" stroke-linecap="round"/>
+                        <path d="M44 118c-12-8-20-4-16 8 6-1 12-4 16-8z" fill="#a8b896"/>
+                        <path d="M68 92c-12-6-16 2-8 10 6-2 10-6 8-10z" fill="#8fA07e"/>
+                        <path d="M90 66c-8-12-18-8-12 4 6 1 10 0 12-4z" fill="#b7c4a6"/>
+                        <g transform="translate(116 36)">
+                            <ellipse rx="5" ry="8.2" fill="#e7b8c2" transform="translate(0 -1.4)"/>
+                            <ellipse rx="5" ry="8.2" fill="#f3cdd4" transform="rotate(60) translate(0 -1.4)"/>
+                            <ellipse rx="5" ry="8.2" fill="#e7b8c2" transform="rotate(120) translate(0 -1.4)"/>
+                            <ellipse rx="5" ry="8.2" fill="#f3cdd4" transform="rotate(180) translate(0 -1.4)"/>
+                            <ellipse rx="5" ry="8.2" fill="#e8bcc6" transform="rotate(240) translate(0 -1.4)"/>
+                            <ellipse rx="5" ry="8.2" fill="#f0c6ce" transform="rotate(300) translate(0 -1.4)"/>
+                            <circle r="3.1" fill="#d4b06a"/>
+                        </g>
+                        <circle cx="34" cy="128" r="2.2" fill="#e7b8c2"/>
+                        <circle cx="76" cy="80" r="1.5" fill="#d4b06a"/>
+                    </svg>
+                    <svg class="ss-hero-sprig ss-hero-sprig--bl" viewBox="0 0 160 160" fill="none">
+                        <path d="M16 146C46 120 64 88 112 40" stroke="#8d9d7c" stroke-width="1.15" stroke-linecap="round"/>
+                        <path d="M44 118c-12-8-20-4-16 8 6-1 12-4 16-8z" fill="#a8b896"/>
+                        <path d="M68 92c-12-6-16 2-8 10 6-2 10-6 8-10z" fill="#8fA07e"/>
+                        <path d="M90 66c-8-12-18-8-12 4 6 1 10 0 12-4z" fill="#b7c4a6"/>
+                        <g transform="translate(116 36)">
+                            <ellipse rx="5" ry="8.2" fill="#e7b8c2" transform="translate(0 -1.4)"/>
+                            <ellipse rx="5" ry="8.2" fill="#f3cdd4" transform="rotate(60) translate(0 -1.4)"/>
+                            <ellipse rx="5" ry="8.2" fill="#e7b8c2" transform="rotate(120) translate(0 -1.4)"/>
+                            <ellipse rx="5" ry="8.2" fill="#f3cdd4" transform="rotate(180) translate(0 -1.4)"/>
+                            <ellipse rx="5" ry="8.2" fill="#e8bcc6" transform="rotate(240) translate(0 -1.4)"/>
+                            <ellipse rx="5" ry="8.2" fill="#f0c6ce" transform="rotate(300) translate(0 -1.4)"/>
+                            <circle r="3.1" fill="#d4b06a"/>
+                        </g>
+                        <circle cx="34" cy="128" r="2.2" fill="#e7b8c2"/>
+                        <circle cx="76" cy="80" r="1.5" fill="#d4b06a"/>
+                    </svg>
+                    <svg class="ss-hero-sprig ss-hero-sprig--br" viewBox="0 0 160 160" fill="none">
+                        <path d="M16 146C46 120 64 88 112 40" stroke="#8d9d7c" stroke-width="1.15" stroke-linecap="round"/>
+                        <path d="M44 118c-12-8-20-4-16 8 6-1 12-4 16-8z" fill="#a8b896"/>
+                        <path d="M68 92c-12-6-16 2-8 10 6-2 10-6 8-10z" fill="#8fA07e"/>
+                        <path d="M90 66c-8-12-18-8-12 4 6 1 10 0 12-4z" fill="#b7c4a6"/>
+                        <g transform="translate(116 36)">
+                            <ellipse rx="5" ry="8.2" fill="#e7b8c2" transform="translate(0 -1.4)"/>
+                            <ellipse rx="5" ry="8.2" fill="#f3cdd4" transform="rotate(60) translate(0 -1.4)"/>
+                            <ellipse rx="5" ry="8.2" fill="#e7b8c2" transform="rotate(120) translate(0 -1.4)"/>
+                            <ellipse rx="5" ry="8.2" fill="#f3cdd4" transform="rotate(180) translate(0 -1.4)"/>
+                            <ellipse rx="5" ry="8.2" fill="#e8bcc6" transform="rotate(240) translate(0 -1.4)"/>
+                            <ellipse rx="5" ry="8.2" fill="#f0c6ce" transform="rotate(300) translate(0 -1.4)"/>
+                            <circle r="3.1" fill="#d4b06a"/>
+                        </g>
+                        <circle cx="34" cy="128" r="2.2" fill="#e7b8c2"/>
+                        <circle cx="76" cy="80" r="1.5" fill="#d4b06a"/>
+                    </svg>
+                </div>
+                <canvas id="ssPetalCanvas" class="ss-hero-petals" aria-hidden="true"></canvas>
                 <div class="ss-hero-frame">
-                    <img class="ss-hero-art" src="/image/hero-frame.png" alt="" draggable="false">
-                    <canvas id="ssPetalCanvas" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;"></canvas>
                     <div class="ss-hero-copy">
+                        <svg class="ss-hero-flourish" viewBox="0 0 240 40" fill="none" aria-hidden="true">
+                            <path d="M18 20H96" stroke="#c8ab6d" stroke-width="0.75"/>
+                            <path d="M144 20H222" stroke="#c8ab6d" stroke-width="0.75"/>
+                            <path d="M48 20c-2-8-14-9-15-1 5 1 11 2 15 1z" fill="#a3b492"/>
+                            <path d="M66 20c-1 7-12 9-13 2 5-1 10-2 13-2z" fill="#8fA07e"/>
+                            <path d="M192 20c2-8 14-9 15-1-5 1-11 2-15 1z" fill="#a3b492"/>
+                            <path d="M174 20c1 7 12 9 13 2-5-1-10-2-13-2z" fill="#8fA07e"/>
+                            <circle cx="30" cy="20" r="1.35" fill="#c8ab6d"/>
+                            <circle cx="210" cy="20" r="1.35" fill="#c8ab6d"/>
+                            <g transform="translate(120 20)">
+                                <ellipse rx="3.2" ry="6.4" fill="#e8b7c1" transform="translate(0 -1.2)"/>
+                                <ellipse rx="3.2" ry="6.4" fill="#f3cdd4" transform="rotate(60) translate(0 -1.2)"/>
+                                <ellipse rx="3.2" ry="6.4" fill="#e8b7c1" transform="rotate(120) translate(0 -1.2)"/>
+                                <ellipse rx="3.2" ry="6.4" fill="#f3cdd4" transform="rotate(180) translate(0 -1.2)"/>
+                                <ellipse rx="3.2" ry="6.4" fill="#e8b7c1" transform="rotate(240) translate(0 -1.2)"/>
+                                <ellipse rx="3.2" ry="6.4" fill="#f3cdd4" transform="rotate(300) translate(0 -1.2)"/>
+                                <circle r="2.35" fill="#c9a15a"/>
+                            </g>
+                        </svg>
                         <div class="ss-hero-kicker"><div class="ss-atom">The wedding of</div></div>
                         <div class="ss-hero-names"><div class="ss-atom">Hariharan<br>Agilan</div></div>
                         <div class="ss-hero-weds"><div class="ss-atom">weds</div></div>
                         <div class="ss-hero-names-b"><div class="ss-atom">Sharon Belinda<br>Benedict</div></div>
+                        <svg class="ss-hero-flourish ss-hero-flourish--end" viewBox="0 0 240 40" fill="none" aria-hidden="true">
+                            <path d="M18 20H96" stroke="#c8ab6d" stroke-width="0.75"/>
+                            <path d="M144 20H222" stroke="#c8ab6d" stroke-width="0.75"/>
+                            <path d="M48 20c-2-8-14-9-15-1 5 1 11 2 15 1z" fill="#a3b492"/>
+                            <path d="M66 20c-1 7-12 9-13 2 5-1 10-2 13-2z" fill="#8fA07e"/>
+                            <path d="M192 20c2-8 14-9 15-1-5 1-11 2-15 1z" fill="#a3b492"/>
+                            <path d="M174 20c1 7 12 9 13 2-5-1-10-2-13-2z" fill="#8fA07e"/>
+                            <circle cx="30" cy="20" r="1.35" fill="#c8ab6d"/>
+                            <circle cx="210" cy="20" r="1.35" fill="#c8ab6d"/>
+                            <g transform="translate(120 20)">
+                                <ellipse rx="3.2" ry="6.4" fill="#e8b7c1" transform="translate(0 -1.2)"/>
+                                <ellipse rx="3.2" ry="6.4" fill="#f3cdd4" transform="rotate(60) translate(0 -1.2)"/>
+                                <ellipse rx="3.2" ry="6.4" fill="#e8b7c1" transform="rotate(120) translate(0 -1.2)"/>
+                                <ellipse rx="3.2" ry="6.4" fill="#f3cdd4" transform="rotate(180) translate(0 -1.2)"/>
+                                <ellipse rx="3.2" ry="6.4" fill="#e8b7c1" transform="rotate(240) translate(0 -1.2)"/>
+                                <ellipse rx="3.2" ry="6.4" fill="#f3cdd4" transform="rotate(300) translate(0 -1.2)"/>
+                                <circle r="2.35" fill="#c9a15a"/>
+                            </g>
+                        </svg>
                     </div>
                 </div>
                 <div class="ss-hero-scroll">
