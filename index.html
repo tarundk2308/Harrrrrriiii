@@ -514,32 +514,32 @@
             }
 
             .wei-revealed #ssHero .ss-hero-flourish:not(.ss-hero-flourish--end) {
-                animation: ssHeroAppear 1.6s var(--ease-out) 0.15s forwards;
+                animation: ssHeroFade 2.1s ease 0.2s forwards;
             }
 
             .wei-revealed #ssHero .ss-hero-kicker .ss-atom {
-                animation: ssHeroAppear 1.7s var(--ease-out) 0.55s forwards;
+                animation: ssHeroFade 2.2s ease 0.55s forwards;
             }
 
             .wei-revealed #ssHero .ss-hero-names .ss-atom {
-                animation: ssHeroAppear 1.85s var(--ease-out) 1.05s forwards;
+                animation: ssHeroFade 2.4s ease 1.05s forwards;
             }
 
             .wei-revealed #ssHero .ss-hero-weds .ss-atom {
-                animation: ssHeroAppear 1.7s var(--ease-out) 1.7s forwards;
+                animation: ssHeroFade 2.2s ease 1.7s forwards;
             }
 
             .wei-revealed #ssHero .ss-hero-names-b .ss-atom {
-                animation: ssHeroAppear 1.85s var(--ease-out) 2.25s forwards;
+                animation: ssHeroFade 2.4s ease 2.25s forwards;
             }
 
             .wei-revealed #ssHero .ss-hero-flourish--end {
-                animation: ssHeroAppear 1.6s var(--ease-out) 2.9s forwards;
+                animation: ssHeroFade 2.1s ease 2.9s forwards;
             }
 
-            @keyframes ssHeroAppear {
-                from { opacity: 0; transform: translateY(14px); }
-                to   { opacity: 1; transform: translateY(0); }
+            @keyframes ssHeroFade {
+                0%   { opacity: 0; }
+                100% { opacity: 1; }
             }
 
             #ssHero .ss-scroll-label .ss-atom {
@@ -1271,21 +1271,34 @@
                 display: grid;
                 grid-template-columns: repeat(4, 1fr);
                 max-height: 0;
-                opacity: 0;
                 overflow: hidden;
                 visibility: hidden;
                 pointer-events: none;
-                transform: translateY(10px);
-                transition: opacity .7s ease .12s, transform .75s var(--ease-out) .12s, max-height .7s ease, margin .7s ease, visibility 0s linear .7s;
+                transition: max-height .55s ease, margin .55s ease, visibility 0s linear .55s;
             }
             #ssSaveDate.ss-revealed #ssCountdown {
-                max-height: 160px;
+                max-height: 180px;
                 margin-top: clamp(28px, 5svh, 46px);
-                opacity: 1;
+                overflow: visible;
                 visibility: visible;
                 pointer-events: auto;
-                transform: none;
-                transition: opacity .7s ease .12s, transform .75s var(--ease-out) .12s, max-height .7s ease, margin .7s ease, visibility 0s;
+                transition: max-height .55s ease, margin .55s ease, visibility 0s;
+            }
+            #ssCountdown .time-block {
+                opacity: 0;
+                transform: scale(0.72);
+            }
+            #ssSaveDate.ss-revealed #ssCountdown .time-block {
+                animation: ssCountPop 0.62s cubic-bezier(0.22, 1.45, 0.32, 1) forwards;
+            }
+            #ssSaveDate.ss-revealed #ssCountdown .time-block:nth-child(1) { animation-delay: 0.12s; }
+            #ssSaveDate.ss-revealed #ssCountdown .time-block:nth-child(2) { animation-delay: 0.22s; }
+            #ssSaveDate.ss-revealed #ssCountdown .time-block:nth-child(3) { animation-delay: 0.32s; }
+            #ssSaveDate.ss-revealed #ssCountdown .time-block:nth-child(4) { animation-delay: 0.42s; }
+            @keyframes ssCountPop {
+                0%   { opacity: 0; transform: scale(0.72) translateY(10px); }
+                72%  { opacity: 1; transform: scale(1.08) translateY(-3px); }
+                100% { opacity: 1; transform: scale(1) translateY(0); }
             }
             #ssCountdown .time-block + .time-block {
                 background: linear-gradient(transparent, #c5a364, transparent) left center / 1px 86% no-repeat;
@@ -1305,6 +1318,7 @@
             @media (prefers-reduced-motion: reduce) {
                 .ss-hint-finger { animation: none; }
                 #ssScratchCanvas, #ssRevealHint, #ssCountdown { transition: none; }
+                #ssCountdown .time-block { animation: none; opacity: 1; transform: none; }
             }
         </style>
         <div id="ssSaveDate">
