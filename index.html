@@ -33,7 +33,6 @@
                 --caps: 'Marcellus', Georgia, serif;
                 --ease-out: cubic-bezier(.22, .7, .23, 1);
                 --intro-fade: 1.85s;
-                scroll-snap-type: y proximity;
                 -webkit-text-size-adjust: 100%;
             }
 
@@ -277,8 +276,6 @@
             #ssHero .ss-hero-cover, #ssHero .ss-hero-tail, #ssSaveDate, #ssEvents, #ssThanks {
                 container-type: inline-size;
                 position: relative;
-                scroll-snap-align: start;
-                scroll-snap-stop: always;
                 min-height: 100svh;
                 display: flex;
                 flex-direction: column;
@@ -308,8 +305,8 @@
             }
 
             #ssHero {
-                --names-delay: calc(var(--intro-fade) + 0.25s);
-                --names-fade: 1.8s;
+                --names-delay: calc(var(--intro-fade) + 0.15s);
+                --names-fade: 1.5s;
             }
 
             #ssHero .ss-inv-card {
@@ -493,7 +490,7 @@
                 z-index: 3;
                 gap: 4px;
                 opacity: 0;
-                transition: opacity 0.9s ease-in-out calc(var(--names-delay) + var(--names-fade) + 0.15s);
+                transition: opacity 0.75s ease-in-out calc(var(--names-delay) + var(--names-fade) + 0.1s);
             }
 
             .wei-revealed #ssHero .ss-hero-scroll {
@@ -648,8 +645,8 @@
                 justify-content: center;
                 min-height: 49cqw;
                 background:
-                    url('/image/red-brush.png') center calc(50% - 4.5cqw) / 100% auto no-repeat,
-                    url('/image/red-brush.png') center calc(50% + 4.5cqw) / 100% auto no-repeat;
+                    url('/image/red-brush.png') 5px calc(50% - 4.5cqw) / 100% auto no-repeat,
+                    url('/image/red-brush.png') 5px calc(50% + 4.5cqw) / 100% auto no-repeat;
                 color: #f3d36b;
                 padding: 6cqw 3cqw 5cqw;
             }
@@ -700,7 +697,7 @@
                 color: var(--ink);
             }
             .ss-parents .ss-eyebrow {
-                font-size: clamp(10px, 3.2cqw, 12px);
+                font-size: clamp(11px, 3.2cqw + 1px, 13px);
                 -webkit-text-stroke: 0.3px currentColor;
                 margin-bottom: 4px;
             }
