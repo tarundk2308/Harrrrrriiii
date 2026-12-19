@@ -32,7 +32,7 @@
                 --display: 'Cormorant Garamond', Georgia, serif;
                 --caps: 'Marcellus', Georgia, serif;
                 --ease-out: cubic-bezier(.22, .7, .23, 1);
-                --intro-fade: 1.85s;
+                --intro-fade: 1.48s;
                 -webkit-text-size-adjust: 100%;
             }
 
@@ -305,8 +305,8 @@
             }
 
             #ssHero {
-                --names-delay: calc(var(--intro-fade) + 0.15s);
-                --names-fade: 1.5s;
+                --names-delay: calc(var(--intro-fade) + 0.12s);
+                --names-fade: 1.2s;
             }
 
             #ssHero .ss-inv-card {
@@ -459,13 +459,21 @@
                 transform: translateY(0);
             }
 
-            #ssHero .ss-hero-petals {
+            /* Clip each effect to its page, but keep its motion relative to the screen. */
+            .ss-particle-window {
                 position: absolute;
                 inset: 0;
-                width: 100%;
-                height: 100%;
+                clip-path: inset(0);
                 pointer-events: none;
                 z-index: 2;
+            }
+            .ss-particle-window canvas {
+                position: fixed;
+                inset: 0 0 auto;
+                margin-inline: auto;
+                width: min(100%, var(--page-width));
+                height: 100vh;
+                height: 100lvh;
             }
 
             #ssHero .ss-hero-copy {
@@ -490,7 +498,7 @@
                 z-index: 3;
                 gap: 4px;
                 opacity: 0;
-                transition: opacity 0.75s ease-in-out calc(var(--names-delay) + var(--names-fade) + 0.1s);
+                transition: opacity 0.6s ease-in-out calc(var(--names-delay) + var(--names-fade) + 0.08s);
             }
 
             .wei-revealed #ssHero .ss-hero-scroll {
@@ -698,7 +706,7 @@
             }
             .ss-parents .ss-eyebrow {
                 font-size: clamp(11px, 3.2cqw + 1px, 13px);
-                -webkit-text-stroke: 0.3px currentColor;
+                -webkit-text-stroke: 0.5px currentColor;
                 margin-bottom: 4px;
             }
             .ss-parents .ss-parent-amp {
@@ -719,7 +727,7 @@
             #ssHero .ss-hero-invite.ss-in-view { animation: ssFadeIn 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s forwards; }
 
             @keyframes ssFadeIn {
-                from { opacity: 0; transform: translateY(12px); }
+                from { opacity: 0; transform: translateY(6px); }
                 to   { opacity: 1; transform: translateY(0); }
             }
 
@@ -749,7 +757,7 @@
         </audio>
 
         <div id="weiOverlay" role="button" tabindex="0" aria-label="Open your invitation">
-            <img id="weiImg" src="/image/welcome-bg.webp" alt="Open your invitation" draggable="false">
+            <img id="weiImg" src="/image/welcome-bg.webp?v=2" alt="Open your invitation" draggable="false">
             <div id="weiTapWrap">
                 <div class="wei-chevron"></div>
                 <div id="weiTapLabel">Tap to open</div>
@@ -757,7 +765,7 @@
         </div>
 
         <div id="weiVideoWrap">
-            <video id="weiVideo" src="/video/welcome-bg.mp4" muted playsinline preload="auto"></video>
+            <video id="weiVideo" src="/video/welcome-bg.mp4?v=2" muted playsinline preload="auto"></video>
         </div>
 
         <button id="weiAudioBtn" type="button" aria-label="Music" aria-pressed="false">
@@ -776,15 +784,14 @@
                 var videoWrap = document.getElementById('weiVideoWrap');
                 var video = document.getElementById('weiVideo');
                 var audio = document.getElementById('weiAudio');
-                audio.muted = true;   /* music starts muted; the button toggles sound */
                 var audioBtn = document.getElementById('weiAudioBtn');
                 var iconPause = document.getElementById('weiIconPause');
                 var iconPlay = document.getElementById('weiIconPlay');
                 var done = false;
                 var finished = false;
                 var playbackTimeout;
-                var OVERLAY_FADE_MS = 520;
-                var PROMPT_FADE_MS = 380;
+                var OVERLAY_FADE_MS = 140;
+                var PROMPT_FADE_MS = 280;
                 var tapWrap = document.getElementById('weiTapWrap');
 
                 function startVideo() {
@@ -813,6 +820,7 @@
 
                     // Continue to the invitation if playback stalls on mobile.
                     playbackTimeout = setTimeout(endSequence, 4200);
+                    video.playbackRate = 1.1;
                     video.play().catch(endSequence);
 
                     /* 4. Cut to the film only once BOTH are true: a real frame
@@ -947,17 +955,19 @@
                     }
                 });
 
-                /* icon: bars = sound on, triangle = muted (tap to turn sound on) */
                 function syncMusicButton() {
-                    iconPlay.style.display = audio.muted ? 'block' : 'none';
-                    iconPause.style.display = audio.muted ? 'none' : 'block';
-                    audioBtn.setAttribute('aria-pressed', String(!audio.muted));
+                    var playing = !audio.paused && !audio.muted && !audio.error;
+                    iconPlay.style.display = playing ? 'none' : 'block';
+                    iconPause.style.display = playing ? 'block' : 'none';
+                    audioBtn.setAttribute('aria-pressed', String(playing));
                 }
                 audio.addEventListener('play', syncMusicButton);
                 audio.addEventListener('pause', syncMusicButton);
+                audio.addEventListener('volumechange', syncMusicButton);
+                audio.addEventListener('error', syncMusicButton);
                 syncMusicButton();
                 audioBtn.addEventListener('click', function() {
-                    audio.muted = !audio.muted;
+                    audio.muted = !audio.paused && !audio.muted;
                     if (audio.paused) audio.play().catch(syncMusicButton);
                     syncMusicButton();
                 });
@@ -975,7 +985,9 @@
                 <div class="ss-hero-garden" aria-hidden="true">
                     <img class="ss-hero-florals" src="/image/hero-invitation-bg.jpg" alt="">
                 </div>
-                <canvas id="ssPetalCanvas" class="ss-hero-petals" aria-hidden="true"></canvas>
+                <div class="ss-particle-window" aria-hidden="true">
+                    <canvas id="ssPetalCanvas"></canvas>
+                </div>
                 <div class="ss-inv-card">
                     <div class="ss-inv-kicker">The wedding of</div>
                     <div class="ss-inv-name">Hariharan<br>Agilan</div>
@@ -1077,14 +1089,19 @@
             var COUNT = 18;
             var petals = [];
             var W = 0, H = 0;
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
             var running = false;
             var rafId = null;
+            var lastTime = null;
 
             function resize(){
-                var rect = canvas.parentElement.getBoundingClientRect();
+                var rect = canvas.getBoundingClientRect();
+                if (W === rect.width && H === rect.height) return;
                 W = rect.width; H = rect.height;
-                canvas.width  = Math.round(W * window.devicePixelRatio);
-                canvas.height = Math.round(H * window.devicePixelRatio);
+                canvas.width  = Math.round(W * dpr);
+                canvas.height = Math.round(H * dpr);
+                petals = [];
+                for(var i=0;i<COUNT;i++) petals.push(makePetal(true));
             }
 
             function rand(a,b){ return a + Math.random()*(b-a); }
@@ -1104,15 +1121,11 @@
                 };
             }
 
-            function init(){
-                resize();
-                petals = [];
-                for(var i=0;i<COUNT;i++) petals.push(makePetal(true));
-            }
-
-            function draw(){
+            function draw(time){
+                // Velocities are per 60 Hz frame; phones can change refresh rate mid-scroll.
+                var step = lastTime === null ? 0 : Math.min(time - lastTime, 50) * 0.06;
+                lastTime = time;
                 var ctx = canvas.getContext('2d');
-                var dpr = window.devicePixelRatio || 1;
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 for(var i=0;i<petals.length;i++){
                     var p = petals[i];
@@ -1126,11 +1139,11 @@
                     ctx.fill();
                     ctx.restore();
                     // update
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    p.angle += p.spin;
+                    p.x += p.vx * step;
+                    p.y += p.vy * step;
+                    p.angle += p.spin * step;
                     // small horizontal drift
-                    p.vx += Math.sin(p.y * 0.015) * 0.012;
+                    p.vx += Math.sin(p.y * 0.015) * 0.012 * step;
                     if(p.y > H + 10){
                         Object.assign(p, makePetal(false));
                     }
@@ -1142,7 +1155,8 @@
                 if(running) return;
                 running = true;
                 resize();
-                draw();
+                lastTime = null;
+                rafId = requestAnimationFrame(draw);
             }
             function stop(){
                 running = false;
@@ -1154,15 +1168,14 @@
                 if (visible && document.body.classList.contains('wei-revealed')) start();
                 else stop();
             }
-            init();
             if ('IntersectionObserver' in window) {
                 new IntersectionObserver(function(entries) {
                     visible = entries[0].isIntersecting;
                     update();
-                }).observe(canvas);
+                }).observe(canvas.parentElement);
             }
             new MutationObserver(update).observe(document.body, {attributes:true, attributeFilter:['class']});
-            window.addEventListener('resize', init);
+            window.addEventListener('resize', resize);
             update();
         })();
 
@@ -1181,7 +1194,7 @@
                             io.unobserve(entry.target);
                         }
                     });
-                }, { threshold: 0.15 });
+                }, { rootMargin: '0px 0px 56px', threshold: 0 });
                 Array.prototype.forEach.call(targets, function(el) { io.observe(el); });
             })();
         </script>
@@ -1307,7 +1320,6 @@
             }
         </style>
         <div id="ssSaveDate">
-            <p class="ss-eyebrow">Mark your calendar</p>
             <h2 class="ss-title">Save the Date</h2>
             <div id="ssRevealWrap">
                 <!-- Date content shown beneath the scratch surface -->
@@ -1354,7 +1366,7 @@
             var scratched = false;
             var stroke = null;
             var nextCheck = 0;
-            var THRESHOLD = 0.55; // 55% scratched = reveal
+            var THRESHOLD = 0.45;
 
             function resize(){
                 if (W === wrap.clientWidth && H === wrap.clientHeight) return;
@@ -1529,8 +1541,8 @@
                 gap: 5%;
                 width: 100%;
                 opacity: 0;
-                transform: translateY(16px);
-                transition: opacity .7s ease, transform .85s var(--ease-out);
+                transform: translateY(8px);
+                transition: opacity .85s ease, transform 1s var(--ease-out);
             }
             #ssEvents .ss-ev-card.ss-in-view {
                 opacity: 1;
@@ -1690,18 +1702,8 @@
                 filter: blur(2px) saturate(1.2);
             }
 
-            /* Keep the closing page above the site's drifting petals. */
             #ssThanks {
-                z-index: 10000;
                 text-align: center;
-            }
-            #ssGoldShimmers {
-                position: absolute;
-                inset: 11px;
-                width: calc(100% - 22px);
-                height: calc(100% - 22px);
-                z-index: -1;
-                pointer-events: none;
             }
             #ssThanks h2 {
                 font: 400 min(24cqw, 108px)/1.15 'Hurricane', cursive;
@@ -1778,7 +1780,7 @@
                 <img class="ss-ev-art ss-ev-photo" src="/image/church-portrait.png"
                      width="800" height="679" alt="Hariharan and Sharon holding hands at their church wedding"/>
                 <div class="ss-ev-info">
-                    <h3 class="ss-ev-name">Church Blessing</h3>
+                    <h3 class="ss-ev-name">Nuptial Mass</h3>
                     <div class="ss-ev-rule" aria-hidden="true"></div>
                     <p class="ss-ev-date">Thursday, 28 January 2027</p>
                     <p class="ss-ev-time">3:30 PM</p>
@@ -1811,63 +1813,11 @@
         </section>
 
         <section id="ssThanks" aria-labelledby="ssThanksTitle">
-            <canvas id="ssGoldShimmers" aria-hidden="true"></canvas>
             <h2 id="ssThanksTitle">Thank You</h2>
             <p class="ss-thanks-note">for being part of our special day.</p>
             <p class="ss-eyebrow">With love</p>
             <p class="ss-thanks-signature">Hariharan <span>&amp;</span> Sharon</p>
         </section>
-
-        <script>
-        (function() {
-            const canvas = document.getElementById('ssGoldShimmers');
-            const ctx = canvas.getContext('2d');
-            const sparks = Array.from({ length: 48 }, (_, i) => ({
-                x: Math.random(),
-                phase: Math.random(),
-                period: 12000 + Math.random() * 14000,
-                radius: i % 4 === 0 ? 4 + Math.random() * 3 : 0.8 + Math.random() * 1.3
-            }));
-            let width, height, frameId;
-
-            function draw(time) {
-                ctx.clearRect(0, 0, width, height);
-                for (const spark of sparks) {
-                    const progress = (time / spark.period + spark.phase) % 1;
-                    const angle = progress * Math.PI * 4;
-                    const x = spark.x * width + Math.sin(angle) * 15;
-                    const y = height * (1 - progress);
-                    const r = spark.radius;
-                    ctx.globalAlpha = Math.sin(progress * Math.PI) * (.55 + .4 * Math.sin(angle * 5));
-                    ctx.beginPath();
-                    if (r < 4) {
-                        ctx.arc(x, y, r, 0, Math.PI * 2);
-                    } else {
-                        ctx.moveTo(x, y - r);
-                        ctx.quadraticCurveTo(x, y, x + r * .7, y);
-                        ctx.quadraticCurveTo(x, y, x, y + r);
-                        ctx.quadraticCurveTo(x, y, x - r * .7, y);
-                        ctx.quadraticCurveTo(x, y, x, y - r);
-                    }
-                    ctx.fill();
-                }
-                frameId = requestAnimationFrame(draw);
-            }
-
-            observeEventArt(canvas, function() {
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                width = canvas.clientWidth;
-                height = canvas.clientHeight;
-                canvas.width = Math.round(width * dpr);
-                canvas.height = Math.round(height * dpr);
-                ctx.scale(dpr, dpr);
-                ctx.fillStyle = '#c28a27';
-                ctx.shadowColor = '#efbc52';
-                ctx.shadowBlur = 5 * dpr;
-                draw(performance.now());
-            }, function() { cancelAnimationFrame(frameId); });
-        })();
-        </script>
 
         <script>
             (function() {
@@ -1884,7 +1834,7 @@
                             io.unobserve(entry.target);
                         }
                     });
-                }, { threshold: 0.2 });
+                }, { rootMargin: '0px 0px 56px', threshold: 0 });
                 Array.prototype.forEach.call(cards, function(el) { io.observe(el); });
             })();
         </script>
@@ -2849,7 +2799,7 @@
 
         <!-- ==================== GLOBAL SIDEWAYS PETALS ==================== -->
         <canvas id="ssGlobalPetals" aria-hidden="true" style="
-            position:fixed;inset:0;width:100%;height:100%;
+            position:fixed;inset:0;width:100%;height:100%;height:100lvh;
             pointer-events:none;z-index:9999;
         "></canvas>
         <script>
@@ -2857,7 +2807,7 @@
             var canvas = document.getElementById('ssGlobalPetals');
             if (!canvas || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             var ctx = canvas.getContext('2d');
-            var W = window.innerWidth, H = window.innerHeight;
+            var W = 0, H = 0;
             var DPR = Math.min(window.devicePixelRatio || 1, 2);
             var petals = [];
             var COUNT = 16;
@@ -2933,7 +2883,9 @@
             }
 
             function resize(){
-                W = window.innerWidth; H = window.innerHeight;
+                // Don't reallocate the full-screen canvas as the mobile toolbar slides away.
+                if (W === canvas.clientWidth && H === canvas.clientHeight) return;
+                W = canvas.clientWidth; H = canvas.clientHeight;
                 canvas.width  = Math.round(W * DPR);
                 canvas.height = Math.round(H * DPR);
                 ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -2944,16 +2896,19 @@
                 for(var i=0;i<COUNT;i++) petals.push(makePetal(false));
             }
 
-            function frame(){
+            var lastTime = null;
+            function frame(time){
+                var step = lastTime === null ? 0 : Math.min(time - lastTime, 50) * 0.06;
+                lastTime = time;
                 ctx.clearRect(0, 0, W, H);
                 for(var i=0;i<petals.length;i++){
                     var p = petals[i];
                     // wobble: gentle sine on vy
-                    p.wobble += p.wobbleSpeed;
+                    p.wobble += p.wobbleSpeed * step;
                     p.vy = Math.sin(p.wobble) * 0.5;
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    p.angle += p.spin;
+                    p.x += p.vx * step;
+                    p.y += p.vy * step;
+                    p.angle += p.spin * step;
                     if(p.shape==='oval')     drawOval(p);
                     else if(p.shape==='heart') drawHeart(p);
                     else                     drawTeardrop(p);
@@ -2965,7 +2920,7 @@
 
             resize();
             init();
-            frame();
+            requestAnimationFrame(frame);
             window.addEventListener('resize', function(){ resize(); });
         })();
         </script>
