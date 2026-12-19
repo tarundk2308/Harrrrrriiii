@@ -263,14 +263,19 @@
                ================================================================ */
             /* Every screen uses the same 9:16 portrait frame as the opening
                artwork: full width on phones, a centred 9:16 column on desktop */
-            #ssHero, #ssSaveDate, #ssEvents {
+            #ssHero, #ssSaveDate, #ssEvents, #ssThanks {
                 width: min(100%, calc(100svh * 9 / 16));
                 margin-inline: auto;
             }
 
+            #ssHero .ss-hero-cover, #ssHero .ss-hero-tail, #ssSaveDate, #ssThanks {
+                background: radial-gradient(ellipse at center, #fbf6ec, #f5ecdc 76%);
+                border-top: 1px solid rgba(200, 171, 109, 0.45);
+                box-shadow: inset 0 0 0 10px #f5ecdc, inset 0 0 0 11px rgba(200, 171, 109, 0.32);
+            }
+
             #ssHero .ss-hero-cover {
                 position: relative;
-                background-color: #f9f0e0;
                 overflow: hidden;
                 scroll-snap-align: start;
                 scroll-snap-stop: always;
@@ -342,9 +347,13 @@
 
             #ssHero .ss-hero-garden {
                 position: absolute;
-                inset: 0;
+                inset: 11px;
                 z-index: 0;
                 pointer-events: none;
+                /* Let the cream paper show through behind the names. */
+                --garden-mask: radial-gradient(ellipse 62% 52% at 50% 46%, #0000000a, #00000038 40%, #000000ad 76%);
+                -webkit-mask-image: var(--garden-mask);
+                mask-image: var(--garden-mask);
                 opacity: 0;
                 transition: opacity 1.45s cubic-bezier(0.22, 0.61, 0.36, 1) 0.05s;
             }
@@ -383,15 +392,6 @@
                 width: 40%;
                 opacity: 0.1;
                 filter: blur(18px) saturate(0.85);
-            }
-
-            /* keep the names on clear cream, washes living at the edges */
-            #ssHero .ss-hero-garden::after {
-                content: '';
-                position: absolute;
-                inset: 0;
-                background:
-                    radial-gradient(ellipse 62% 52% at 50% 46%, rgba(249, 240, 224, 0.96) 0%, rgba(249, 240, 224, 0.78) 40%, transparent 76%);
             }
 
             #ssHero .ss-hero-margin {
@@ -516,7 +516,7 @@
                 flex-direction: column;
                 align-items: center;
                 justify-content: center;
-                padding: 48px 12px;
+                padding: 48px clamp(26px, 8%, 40px);
                 gap: clamp(28px, 5svh, 48px);
                 text-align: center;
             }
@@ -657,21 +657,25 @@
                 75%      { opacity: 0;   transform: translateY(2px); }
             }
 
-            /* Only the middle 37% of the PNG contains paint. Fit that band to the heading. */
+            /* Overlap two strokes at their original proportions to deepen the painted band. */
+            #ssHero .ss-hero-quote { container-type: inline-size; }
             #ssHero .ss-quote-title {
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 justify-content: center;
-                background: url('/image/red-brush.png') center / 118% 250% no-repeat;
+                min-height: 49cqw;
+                background:
+                    url('/image/red-brush.png') center calc(50% - 4.5cqw) / 100% auto no-repeat,
+                    url('/image/red-brush.png') center calc(50% + 4.5cqw) / 100% auto no-repeat;
                 color: #f3d36b;
-                padding: 0.7em 0.35em 0.45em;
+                padding: 6cqw 3cqw 5cqw;
             }
 
             #ssHero .ss-quote-line {
                 font-family: var(--display);
                 font-weight: 500;
-                font-size: clamp(15px, 4.4vw, 23px);
+                font-size: clamp(15px, 4.7cqw, 23px);
                 letter-spacing: 0.32em;
                 text-indent: 0.32em;
                 text-transform: uppercase;
@@ -681,7 +685,7 @@
             #ssHero .ss-quote-script {
                 font-family: 'Hurricane', cursive;
                 font-weight: 400;
-                font-size: clamp(56px, 15vw, 88px);
+                font-size: min(16cqw, 88px);
                 line-height: 0.9;
                 margin-top: 0.06em;
                 transform: rotate(-3deg);
@@ -712,11 +716,13 @@
             }
             .ss-parents .ss-family {
                 font: 500 clamp(14px, 3.9vw, 20px)/1.38 var(--display);
+                text-wrap: balance;
                 color: var(--ink);
                 margin: 0;
             }
             .ss-parents .ss-eyebrow {
                 font-size: clamp(9px, 2.4vw, 11px);
+                -webkit-text-stroke: 0.3px currentColor;
                 margin-bottom: 6px;
             }
             .ss-parents .ss-parent-amp {
@@ -827,8 +833,9 @@
                           swap — it has to fade, or it would blink out. */
                     fadePrompt();
 
-                    // Some mobile browsers silently pause the 2.5s film on its first frame.
-                    playbackTimeout = setTimeout(endSequence, 4200);
+                    video.playbackRate = 0.75;
+                    // Give slower playback time to finish before the mobile stall fallback.
+                    playbackTimeout = setTimeout(endSequence, 4200 / video.playbackRate);
                     video.play().catch(endSequence);
 
                     /* 4. Cut to the film only once BOTH are true: a real frame
@@ -995,7 +1002,7 @@
                 <div class="ss-inv-card">
                     <div class="ss-inv-kicker">The wedding of</div>
                     <div class="ss-inv-name">Hariharan<br>Agilan</div>
-                    <div class="ss-inv-weds">weds</div>
+                    <div class="ss-inv-weds">and</div>
                     <div class="ss-inv-name">Sharon Belinda<br>Benedict</div>
                 </div>
                 <div class="ss-hero-scroll">
@@ -1193,9 +1200,6 @@
                 --wine: #b84a57;
                 text-align: center;
                 padding: clamp(40px, 8svh, 76px) 20px;
-                background: radial-gradient(ellipse at center, #fbf6ec, #f5ecdc 76%);
-                border-top: 1px solid rgba(200, 171, 109, 0.45);
-                box-shadow: inset 0 0 0 10px #f5ecdc, inset 0 0 0 11px rgba(200, 171, 109, 0.32);
             }
 
             #ssRevealWrap {
@@ -1493,7 +1497,7 @@
         </script>
         <!-- ==================== EVENTS ==================== -->
         <style>
-            #ssSaveDate, #ssEvents {
+            #ssSaveDate, #ssEvents, #ssThanks {
                 scroll-snap-align: start;
                 scroll-snap-stop: always;
                 min-height: 100svh;
@@ -1557,7 +1561,14 @@
                 opacity: 1;
                 transform: none;
             }
-            #ssEvents .ss-ev-art { flex: 0 0 45%; min-width: 0; }
+            #ssEvents .ss-ev-art {
+                flex: 0 0 45%;
+                min-width: 0;
+                position: relative;
+                align-self: center;
+                height: auto;
+                border-radius: 12px;
+            }
             #ssEvents .ss-ev-info {
                 flex: 1 1 0;
                 min-width: 0;
@@ -1650,7 +1661,7 @@
                 .ss-ev-card .ss-ev-wc-bg { animation: none; }
             }
 
-            /* ---- Muhurtham animated art wrapper ---- */
+            /* ---- Animated reception artwork ---- */
             .ss-muh-wrap {
                 position: relative;
                 width: 100%;
@@ -1658,7 +1669,6 @@
                 overflow: hidden;
                 border-radius: 12px;
                 background: transparent;
-                /* force equal size for all three */
                 min-height: 0;
             }
             .ss-muh-canvas {
@@ -1716,18 +1726,39 @@
                 filter: blur(2px) saturate(1.2);
             }
 
-            /* Church arch background */
-            .ss-church-arch {
+            /* Keep the closing page above the site's drifting petals. */
+            #ssThanks {
+                container-type: inline-size;
+                position: relative;
+                z-index: 10000;
+                text-align: center;
+                padding: 12svh min(8vw, 4.5svh);
+            }
+            #ssGoldShimmers {
                 position: absolute;
-                top: -10%;
-                left: -10%;
-                width: 120%;
-                height: 120%;
-                object-fit: cover;
-                object-position: top center;
-                z-index: 0;
+                inset: 11px;
+                width: calc(100% - 22px);
+                height: calc(100% - 22px);
+                z-index: -1;
                 pointer-events: none;
-                border-radius: 12px;
+            }
+            #ssThanks h2 {
+                font: 400 min(24cqw, 108px)/1.15 'Hurricane', cursive;
+                color: #ad414e;
+            }
+            .ss-thanks-note {
+                font: italic 500 clamp(18px, 7cqw, 28px)/1.35 var(--display);
+                max-width: 17ch;
+                text-wrap: balance;
+                margin: 8px 0 clamp(36px, 6svh, 64px);
+            }
+            .ss-thanks-signature {
+                color: var(--wine);
+                font: 500 min(9cqw, 40px)/1.2 var(--display);
+            }
+            .ss-thanks-signature span {
+                color: var(--bronze);
+                font-style: italic;
             }
         </style>
         <script>
@@ -1765,12 +1796,8 @@
 
             <div class="ss-ev-card ss-ev-card--muhurtham">
                 <img class="ss-ev-wc-bg" src="/image/watercolor-yellow.png" aria-hidden="true" alt=""/>
-                <div class="ss-ev-art">
-                    <div class="ss-muh-wrap">
-                        <canvas class="ss-muh-canvas" id="ssMuhCanvas" aria-hidden="true"></canvas>
-                        <img class="ss-muh-couple" src="/image/muhurtham-couple.png" alt="Hariharan and Sharon"/>
-                    </div>
-                </div>
+                <img class="ss-ev-art ss-ev-photo" src="/image/muhurtham-portrait.png"
+                     width="655" height="655" alt="Hariharan and Sharon wearing garlands at their Muhurtham"/>
                 <div class="ss-ev-info">
                     <h3 class="ss-ev-name">Muhurtham</h3>
                     <div class="ss-ev-rule" aria-hidden="true"></div>
@@ -1787,12 +1814,8 @@
 
             <div class="ss-ev-card ss-ev-card--flip">
                 <img class="ss-ev-wc-bg" src="/image/watercolor-blue.png" aria-hidden="true" alt=""/>
-                <div class="ss-ev-art">
-                    <div class="ss-muh-wrap ss-church-wrap">
-                        <canvas class="ss-muh-canvas" id="ssChurchCanvas" aria-hidden="true"></canvas>
-                        <img class="ss-muh-couple" src="/image/church-couple.png" alt="Hariharan and Sharon church blessing"/>
-                    </div>
-                </div>
+                <img class="ss-ev-art ss-ev-photo" src="/image/church-portrait.png"
+                     width="800" height="679" alt="Hariharan and Sharon holding hands at their church wedding"/>
                 <div class="ss-ev-info">
                     <h3 class="ss-ev-name">Church Blessing</h3>
                     <div class="ss-ev-rule" aria-hidden="true"></div>
@@ -1809,12 +1832,8 @@
 
             <div class="ss-ev-card">
                 <img class="ss-ev-wc-bg" src="/image/watercolor-bg.jpg" aria-hidden="true" alt=""/>
-                <div class="ss-ev-art">
-                    <div class="ss-muh-wrap ss-reception-wrap">
-                        <canvas class="ss-muh-canvas" id="ssRecCanvas" aria-hidden="true"></canvas>
-                        <img class="ss-muh-couple" src="/image/reception-couple.png" alt="Hariharan and Sharon reception"/>
-                    </div>
-                </div>
+                <img class="ss-ev-art ss-ev-photo" src="/image/reception-dance.png"
+                     width="600" height="800" alt="Hariharan and Sharon dancing at their wedding reception"/>
                 <div class="ss-ev-info">
                     <h3 class="ss-ev-name">Reception</h3>
                     <div class="ss-ev-rule" aria-hidden="true"></div>
@@ -1829,6 +1848,65 @@
                 </div>
             </div>
         </section>
+
+        <section id="ssThanks" aria-labelledby="ssThanksTitle">
+            <canvas id="ssGoldShimmers" aria-hidden="true"></canvas>
+            <h2 id="ssThanksTitle">Thank You</h2>
+            <p class="ss-thanks-note">for being part of our special day.</p>
+            <p class="ss-eyebrow">With love</p>
+            <p class="ss-thanks-signature">Hariharan <span>&amp;</span> Sharon</p>
+        </section>
+
+        <script>
+        (function() {
+            const canvas = document.getElementById('ssGoldShimmers');
+            const ctx = canvas.getContext('2d');
+            const sparks = Array.from({ length: 48 }, (_, i) => ({
+                x: Math.random(),
+                phase: Math.random(),
+                period: 12000 + Math.random() * 14000,
+                radius: i % 4 === 0 ? 4 + Math.random() * 3 : 0.8 + Math.random() * 1.3
+            }));
+            let width, height, frameId;
+
+            function draw(time) {
+                ctx.clearRect(0, 0, width, height);
+                for (const spark of sparks) {
+                    const progress = (time / spark.period + spark.phase) % 1;
+                    const angle = progress * Math.PI * 4;
+                    const x = spark.x * width + Math.sin(angle) * 15;
+                    const y = height * (1 - progress);
+                    const r = spark.radius;
+                    ctx.globalAlpha = Math.sin(progress * Math.PI) * (.55 + .4 * Math.sin(angle * 5));
+                    ctx.beginPath();
+                    if (r < 4) {
+                        ctx.arc(x, y, r, 0, Math.PI * 2);
+                    } else {
+                        ctx.moveTo(x, y - r);
+                        ctx.quadraticCurveTo(x, y, x + r * .7, y);
+                        ctx.quadraticCurveTo(x, y, x, y + r);
+                        ctx.quadraticCurveTo(x, y, x - r * .7, y);
+                        ctx.quadraticCurveTo(x, y, x, y - r);
+                    }
+                    ctx.fill();
+                }
+                frameId = requestAnimationFrame(draw);
+            }
+
+            observeEventArt(canvas, function() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = canvas.clientWidth;
+                height = canvas.clientHeight;
+                canvas.width = Math.round(width * dpr);
+                canvas.height = Math.round(height * dpr);
+                ctx.scale(dpr, dpr);
+                ctx.fillStyle = '#c28a27';
+                ctx.shadowColor = '#efbc52';
+                ctx.shadowBlur = 5 * dpr;
+                draw(performance.now());
+            }, function() { cancelAnimationFrame(frameId); });
+        })();
+        </script>
 
         <script>
             (function() {

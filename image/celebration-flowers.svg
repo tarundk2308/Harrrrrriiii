@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gold" x2="1" y2=".4">
+      <stop stop-color="#9f6726"/>
+      <stop offset=".48" stop-color="#f2ce77"/>
+      <stop offset="1" stop-color="#ab7334"/>
+    </linearGradient>
+    <linearGradient id="petal" x2="0" y2="1">
+      <stop stop-color="#bf4463"/>
+      <stop offset=".55" stop-color="#ee92a3"/>
+      <stop offset="1" stop-color="#ffe5d0"/>
+    </linearGradient>
+    <radialGradient id="silk">
+      <stop stop-color="#e9cda0"/>
+      <stop offset=".55" stop-color="#fff9e9"/>
+      <stop offset="1" stop-color="#fff"/>
+    </radialGradient>
+    <radialGradient id="rose">
+      <stop stop-color="#b74f60"/>
+      <stop offset=".6" stop-color="#ee9f9c"/>
+      <stop offset="1" stop-color="#fbd1bf"/>
+    </radialGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fff"/>
+      <stop offset=".18" stop-color="#fffad4"/>
+      <stop offset=".32" stop-color="#f2be57"/>
+      <stop offset="1" stop-color="#ffda83" stop-opacity="0"/>
+    </radialGradient>
+
+    <path id="spark" fill="url(#gold)" d="M0-9Q.8-1 6 0Q.8 1 0 9Q-.8 1-6 0Q-.8-1 0-9"/>
+    <g id="sprig">
+      <path d="M0 0Q2-19 18-34" fill="none" stroke="#8c905d"/>
+      <path fill="#7d905e" d="M3-10Q-7-14-4-26Q4-22 3-10M10-24Q8-35 22-39Q18-28 10-24"/>
+      <path fill="#aab085" d="M2-7Q8-19 22-14Q15-6 2-7M8-21Q17-29 26-24Q18-18 8-21"/>
+    </g>
+    <g id="jasmine" fill="url(#silk)" stroke="#d7b482" stroke-width=".45">
+      <path d="M0-3C-7-13 7-13 3-3C12-9 13 4 4 2C13 9 0 14 1 5C-3 15-13 6-5 2C-15 2-9-10 0-3Z"/>
+      <circle r="2.3" fill="#cea158"/>
+    </g>
+    <g id="blossoms">
+      <use href="#sprig" transform="rotate(-35)"/>
+      <use href="#sprig" transform="rotate(53) scale(.8)"/>
+      <use href="#jasmine" x="-4" y="-16"/>
+      <use href="#jasmine" transform="translate(13 -6) scale(.82)"/>
+      <use href="#jasmine" transform="translate(-1 1) scale(1.16)"/>
+      <use href="#jasmine" transform="translate(12 -20) scale(.5)"/>
+    </g>
+    <g id="roses">
+      <use href="#sprig" transform="rotate(-35)"/>
+      <use href="#sprig" transform="rotate(54) scale(1.12)"/>
+      <use href="#jasmine" x="20" y="-6"/>
+      <use href="#jasmine" transform="translate(-7 -15) scale(.8)"/>
+      <path fill="url(#rose)" stroke="#da8986" stroke-width=".6" d="M-11-9Q-8-18 1-14Q12-16 13-6Q20 2 11 8Q9 17-1 13Q-13 16-13 5Q-19-3-11-9Z"/>
+      <path fill="none" stroke="#ffe3d6" stroke-linecap="round" stroke-width="1.4" d="M-11-8Q-5 1 4-4Q0-8-4-4M11-9Q12 1 0 5Q-7 6-7-3M-12 4Q-4 15 10 6M-3 1Q3 3 6-3"/>
+    </g>
+    <path id="lotus-petal" fill="url(#petal)" stroke="#c45d71" stroke-width=".6" d="M0 0Q-15-12 0-30Q15-12 0 0"/>
+    <g id="lotus">
+      <use href="#lotus-petal" transform="rotate(-68) scale(.95)"/>
+      <use href="#lotus-petal" transform="rotate(68) scale(.95)"/>
+      <use href="#lotus-petal" transform="rotate(-35)"/>
+      <use href="#lotus-petal" transform="rotate(35)"/>
+      <use href="#lotus-petal" transform="scale(.9 1.1)"/>
+      <path fill="#879769" d="M0 0Q-12-9-25-4Q-12 4 0 0Q14 4 25-4Q12-9 0 0"/>
+    </g>
+    <g id="bell">
+      <path d="M0 0V29" stroke="#c09042" stroke-dasharray="1 3" stroke-width="2"/>
+      <path fill="url(#gold)" d="M-8 39Q-5 37-5 32Q0 22 5 32Q5 37 8 39Z"/>
+      <circle cy="41" r="1.8" fill="#a5692c"/>
+    </g>
+    <g id="swag">
+      <path d="M0 0Q44 49 88 0" fill="none" stroke="#9a995c" stroke-width="8"/>
+      <path d="M0 0Q44 49 88 0" fill="none" stroke="#fffdf0" stroke-width="7" stroke-dasharray="1 5" stroke-linecap="round"/>
+      <use href="#jasmine" transform="translate(44 24) scale(.75)"/>
+      <use href="#bell" transform="translate(44 30) scale(.6 .43)"/>
+    </g>
+    <g id="muhurtham">
+      <use href="#swag" x="12" y="10"/>
+      <use href="#swag" x="100" y="10"/>
+      <use href="#bell" x="12" y="18"/>
+      <use href="#bell" x="188" y="18"/>
+      <use href="#blossoms" transform="translate(10 17) scale(.52)"/>
+      <use href="#blossoms" transform="translate(190 17) scale(-.52 .52)"/>
+      <use href="#lotus" transform="translate(100 22) scale(.57)"/>
+      <use href="#spark" x="167" y="75"/>
+      <use href="#spark" transform="translate(27 88) scale(.6)"/>
+    </g>
+    <g id="lotus-base">
+      <use href="#sprig" transform="translate(25 54) rotate(-45)"/>
+      <use href="#sprig" transform="translate(174 54) scale(-1 1) rotate(-45)"/>
+      <use href="#lotus" transform="translate(28 57) rotate(-8) scale(.91)"/>
+      <use href="#lotus" transform="translate(176 56) rotate(10) scale(.7)"/>
+    </g>
+
+    <g id="church">
+      <path d="M12 173V97a88 88 0 0 1 176 0v76M18 161V97a82 82 0 0 1 164 0v64" stroke="url(#gold)" stroke-width="1.5" fill="none"/>
+      <path d="M100 26V56M90 36H110" fill="none" stroke="#b88640" stroke-width="2.4" stroke-linecap="round"/>
+      <use href="#blossoms" transform="translate(30 46) rotate(28) scale(.95)"/>
+      <use href="#blossoms" transform="translate(170 46) scale(-.95 .95) rotate(28)"/>
+      <use href="#jasmine" transform="translate(20 62) scale(.7)"/>
+      <use href="#jasmine" transform="translate(180 62) scale(.7)"/>
+    </g>
+    <g id="church-base">
+      <use href="#blossoms" transform="translate(14 49) rotate(5)"/>
+      <use href="#blossoms" transform="translate(188 50) scale(-.85 .85)"/>
+    </g>
+
+    <g id="bulb">
+      <circle r="8" fill="url(#light)"/>
+      <circle r="2" fill="#fffced"/>
+    </g>
+    <g id="lights">
+      <path d="M3 6Q100 61 197 6" fill="none" stroke="#bc8a46"/>
+      <use href="#bulb" x="14" y="12"/>
+      <use href="#bulb" x="34" y="21"/>
+      <use href="#bulb" x="56" y="28"/>
+      <use href="#bulb" x="78" y="32"/>
+      <use href="#bulb" x="100" y="34"/>
+      <use href="#bulb" x="122" y="32"/>
+      <use href="#bulb" x="144" y="28"/>
+      <use href="#bulb" x="166" y="21"/>
+      <use href="#bulb" x="186" y="12"/>
+    </g>
+    <g id="reception">
+      <use href="#lights"/>
+      <use href="#lights" transform="translate(0 25) scale(1 .7)"/>
+      <use href="#spark" x="27" y="61"/>
+      <use href="#spark" x="165" y="82"/>
+      <use href="#spark" transform="translate(183 66) scale(.6)"/>
+      <use href="#spark" transform="translate(9 101) scale(.7)"/>
+      <use href="#spark" x="12" y="159"/>
+      <use href="#spark" x="191" y="185"/>
+    </g>
+    <g id="rose-base">
+      <use href="#roses" transform="translate(19 43)"/>
+      <use href="#roses" transform="translate(41 50) scale(.64)"/>
+      <use href="#roses" transform="translate(183 48) scale(-.86 .86)"/>
+    </g>
+  </defs>
+</svg>
