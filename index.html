@@ -261,6 +261,13 @@
                HERO — names on cream paper, with the same watercolor garden
                as the celebrations below
                ================================================================ */
+            /* Every screen uses the same 9:16 portrait frame as the opening
+               artwork: full width on phones, a centred 9:16 column on desktop */
+            #ssHero, #ssSaveDate, #ssEvents {
+                width: min(100%, calc(100svh * 9 / 16));
+                margin-inline: auto;
+            }
+
             #ssHero .ss-hero-cover {
                 position: relative;
                 background-color: #f9f0e0;
@@ -272,7 +279,65 @@
                 flex-direction: column;
                 align-items: center;
                 justify-content: center;
-                padding: 28px 22px 22px;
+                padding: 28px 22px;
+            }
+
+            /* Traditional South Indian invitation background, fills the first page */
+            #ssHero .ss-hero-florals {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center top;
+                z-index: 0;
+                pointer-events: none;
+            }
+
+            /* Centered invitation card typography matching the reference layout */
+            #ssHero .ss-inv-card {
+                position: relative;
+                z-index: 3;
+                width: 100%;
+                max-width: 340px;
+                text-align: center;
+                opacity: 0;
+                transform: translateY(10px);
+                transition: opacity 1.1s var(--ease-out) 0.45s, transform 1.1s var(--ease-out) 0.45s;
+            }
+            .wei-revealed #ssHero .ss-inv-card {
+                opacity: 1;
+                transform: none;
+            }
+            #ssHero .ss-inv-kicker {
+                font: 400 clamp(11px, 2.9vw, 14px)/1.4 var(--caps);
+                letter-spacing: 0.26em;
+                text-indent: 0.26em;
+                text-transform: uppercase;
+                color: #9b6e2a;
+                margin-bottom: 14px;
+            }
+            #ssHero .ss-inv-name {
+                font: 500 clamp(30px, 8.8vw, 48px)/1.06 var(--display);
+                color: #b84a57;
+                margin: 0;
+            }
+            #ssHero .ss-inv-weds {
+                font: italic 500 clamp(16px, 4.4vw, 22px)/1 var(--display);
+                color: #9b6e2a;
+                letter-spacing: 0.08em;
+                margin: 14px 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 12px;
+            }
+            #ssHero .ss-inv-weds::before,
+            #ssHero .ss-inv-weds::after {
+                content: '';
+                width: 44px;
+                height: 1px;
+                background: #c8ab6d;
             }
 
             #ssHero .ss-hero-garden {
@@ -434,7 +499,7 @@
                 z-index: 3;
                 gap: 4px;
                 opacity: 0;
-                transition: opacity 1.4s cubic-bezier(0.22, 0.61, 0.36, 1) 3.4s;
+                transition: opacity 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.8s;
             }
 
             .wei-revealed #ssHero .ss-hero-scroll {
@@ -637,6 +702,34 @@
                 margin: clamp(20px, 3svh, 32px) auto;
             }
 
+            /* boy's parents on the left, girl's parents on the right,
+               separated by a vertical gold line */
+            .ss-parents {
+                display: grid;
+                grid-template-columns: 1fr auto 1fr;
+                align-items: stretch;
+                gap: clamp(8px, 2.5vw, 16px);
+            }
+            .ss-parents .ss-family {
+                font: 500 clamp(14px, 3.9vw, 20px)/1.38 var(--display);
+                color: var(--ink);
+                margin: 0;
+            }
+            .ss-parents .ss-eyebrow {
+                font-size: clamp(9px, 2.4vw, 11px);
+                margin-bottom: 6px;
+            }
+            .ss-parents .ss-parent-amp {
+                display: block;
+                text-align: center;
+                font-style: italic;
+                margin: 4px 0;
+            }
+            .ss-parents-divider {
+                width: 1px;
+                background: linear-gradient(transparent, #c8ab6d, transparent);
+            }
+
             #ssHero .ss-fadein { opacity: 0; }
 
             #ssHero .ss-hero-quote.ss-in-view  { animation: ssFadeIn 1.35s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
@@ -699,6 +792,7 @@
                 var videoWrap = document.getElementById('weiVideoWrap');
                 var video = document.getElementById('weiVideo');
                 var audio = document.getElementById('weiAudio');
+                audio.muted = true;   /* music starts muted; the button toggles sound */
                 var audioBtn = document.getElementById('weiAudioBtn');
                 var iconPause = document.getElementById('weiIconPause');
                 var iconPlay = document.getElementById('weiIconPlay');
@@ -869,17 +963,19 @@
                     }
                 });
 
+                /* icon: bars = sound on, triangle = muted (tap to turn sound on) */
                 function syncMusicButton() {
-                    iconPlay.style.display = audio.paused ? 'block' : 'none';
-                    iconPause.style.display = audio.paused ? 'none' : 'block';
-                    audioBtn.setAttribute('aria-pressed', String(!audio.paused));
+                    iconPlay.style.display = audio.muted ? 'block' : 'none';
+                    iconPause.style.display = audio.muted ? 'none' : 'block';
+                    audioBtn.setAttribute('aria-pressed', String(!audio.muted));
                 }
                 audio.addEventListener('play', syncMusicButton);
                 audio.addEventListener('pause', syncMusicButton);
                 syncMusicButton();
                 audioBtn.addEventListener('click', function() {
+                    audio.muted = !audio.muted;
                     if (audio.paused) audio.play().catch(syncMusicButton);
-                    else audio.pause();
+                    syncMusicButton();
                 });
 
                 video.addEventListener('error', endSequence);
@@ -893,125 +989,14 @@
         <section id="ssHero">
             <div class="ss-hero-cover">
                 <div class="ss-hero-garden" aria-hidden="true">
-                    <img class="ss-hero-wash ss-hero-wash--gold" src="/image/watercolor-yellow.png" alt="">
-                    <img class="ss-hero-wash ss-hero-wash--blush" src="/image/watercolor-bg.jpg" alt="">
-                    <img class="ss-hero-wash ss-hero-wash--sky" src="/image/watercolor-blue.png" alt="">
-                    <div class="ss-hero-margin"></div>
-                    <svg class="ss-hero-sprig ss-hero-sprig--tl" viewBox="0 0 160 160" fill="none">
-                        <path d="M16 146C46 120 64 88 112 40" stroke="#8d9d7c" stroke-width="1.15" stroke-linecap="round"/>
-                        <path d="M44 118c-12-8-20-4-16 8 6-1 12-4 16-8z" fill="#a8b896"/>
-                        <path d="M68 92c-12-6-16 2-8 10 6-2 10-6 8-10z" fill="#8fA07e"/>
-                        <path d="M90 66c-8-12-18-8-12 4 6 1 10 0 12-4z" fill="#b7c4a6"/>
-                        <g transform="translate(116 36)">
-                            <ellipse rx="5" ry="8.2" fill="#e7b8c2" transform="translate(0 -1.4)"/>
-                            <ellipse rx="5" ry="8.2" fill="#f3cdd4" transform="rotate(60) translate(0 -1.4)"/>
-                            <ellipse rx="5" ry="8.2" fill="#e7b8c2" transform="rotate(120) translate(0 -1.4)"/>
-                            <ellipse rx="5" ry="8.2" fill="#f3cdd4" transform="rotate(180) translate(0 -1.4)"/>
-                            <ellipse rx="5" ry="8.2" fill="#e8bcc6" transform="rotate(240) translate(0 -1.4)"/>
-                            <ellipse rx="5" ry="8.2" fill="#f0c6ce" transform="rotate(300) translate(0 -1.4)"/>
-                            <circle r="3.1" fill="#d4b06a"/>
-                        </g>
-                        <circle cx="34" cy="128" r="2.2" fill="#e7b8c2"/>
-                        <circle cx="76" cy="80" r="1.5" fill="#d4b06a"/>
-                    </svg>
-                    <svg class="ss-hero-sprig ss-hero-sprig--tr" viewBox="0 0 160 160" fill="none">
-                        <path d="M16 146C46 120 64 88 112 40" stroke="#8d9d7c" stroke-width="1.15" stroke-linecap="round"/>
-                        <path d="M44 118c-12-8-20-4-16 8 6-1 12-4 16-8z" fill="#a8b896"/>
-                        <path d="M68 92c-12-6-16 2-8 10 6-2 10-6 8-10z" fill="#8fA07e"/>
-                        <path d="M90 66c-8-12-18-8-12 4 6 1 10 0 12-4z" fill="#b7c4a6"/>
-                        <g transform="translate(116 36)">
-                            <ellipse rx="5" ry="8.2" fill="#e7b8c2" transform="translate(0 -1.4)"/>
-                            <ellipse rx="5" ry="8.2" fill="#f3cdd4" transform="rotate(60) translate(0 -1.4)"/>
-                            <ellipse rx="5" ry="8.2" fill="#e7b8c2" transform="rotate(120) translate(0 -1.4)"/>
-                            <ellipse rx="5" ry="8.2" fill="#f3cdd4" transform="rotate(180) translate(0 -1.4)"/>
-                            <ellipse rx="5" ry="8.2" fill="#e8bcc6" transform="rotate(240) translate(0 -1.4)"/>
-                            <ellipse rx="5" ry="8.2" fill="#f0c6ce" transform="rotate(300) translate(0 -1.4)"/>
-                            <circle r="3.1" fill="#d4b06a"/>
-                        </g>
-                        <circle cx="34" cy="128" r="2.2" fill="#e7b8c2"/>
-                        <circle cx="76" cy="80" r="1.5" fill="#d4b06a"/>
-                    </svg>
-                    <svg class="ss-hero-sprig ss-hero-sprig--bl" viewBox="0 0 160 160" fill="none">
-                        <path d="M16 146C46 120 64 88 112 40" stroke="#8d9d7c" stroke-width="1.15" stroke-linecap="round"/>
-                        <path d="M44 118c-12-8-20-4-16 8 6-1 12-4 16-8z" fill="#a8b896"/>
-                        <path d="M68 92c-12-6-16 2-8 10 6-2 10-6 8-10z" fill="#8fA07e"/>
-                        <path d="M90 66c-8-12-18-8-12 4 6 1 10 0 12-4z" fill="#b7c4a6"/>
-                        <g transform="translate(116 36)">
-                            <ellipse rx="5" ry="8.2" fill="#e7b8c2" transform="translate(0 -1.4)"/>
-                            <ellipse rx="5" ry="8.2" fill="#f3cdd4" transform="rotate(60) translate(0 -1.4)"/>
-                            <ellipse rx="5" ry="8.2" fill="#e7b8c2" transform="rotate(120) translate(0 -1.4)"/>
-                            <ellipse rx="5" ry="8.2" fill="#f3cdd4" transform="rotate(180) translate(0 -1.4)"/>
-                            <ellipse rx="5" ry="8.2" fill="#e8bcc6" transform="rotate(240) translate(0 -1.4)"/>
-                            <ellipse rx="5" ry="8.2" fill="#f0c6ce" transform="rotate(300) translate(0 -1.4)"/>
-                            <circle r="3.1" fill="#d4b06a"/>
-                        </g>
-                        <circle cx="34" cy="128" r="2.2" fill="#e7b8c2"/>
-                        <circle cx="76" cy="80" r="1.5" fill="#d4b06a"/>
-                    </svg>
-                    <svg class="ss-hero-sprig ss-hero-sprig--br" viewBox="0 0 160 160" fill="none">
-                        <path d="M16 146C46 120 64 88 112 40" stroke="#8d9d7c" stroke-width="1.15" stroke-linecap="round"/>
-                        <path d="M44 118c-12-8-20-4-16 8 6-1 12-4 16-8z" fill="#a8b896"/>
-                        <path d="M68 92c-12-6-16 2-8 10 6-2 10-6 8-10z" fill="#8fA07e"/>
-                        <path d="M90 66c-8-12-18-8-12 4 6 1 10 0 12-4z" fill="#b7c4a6"/>
-                        <g transform="translate(116 36)">
-                            <ellipse rx="5" ry="8.2" fill="#e7b8c2" transform="translate(0 -1.4)"/>
-                            <ellipse rx="5" ry="8.2" fill="#f3cdd4" transform="rotate(60) translate(0 -1.4)"/>
-                            <ellipse rx="5" ry="8.2" fill="#e7b8c2" transform="rotate(120) translate(0 -1.4)"/>
-                            <ellipse rx="5" ry="8.2" fill="#f3cdd4" transform="rotate(180) translate(0 -1.4)"/>
-                            <ellipse rx="5" ry="8.2" fill="#e8bcc6" transform="rotate(240) translate(0 -1.4)"/>
-                            <ellipse rx="5" ry="8.2" fill="#f0c6ce" transform="rotate(300) translate(0 -1.4)"/>
-                            <circle r="3.1" fill="#d4b06a"/>
-                        </g>
-                        <circle cx="34" cy="128" r="2.2" fill="#e7b8c2"/>
-                        <circle cx="76" cy="80" r="1.5" fill="#d4b06a"/>
-                    </svg>
+                    <img class="ss-hero-florals" src="/image/hero-invitation-bg.jpg" alt="">
                 </div>
                 <canvas id="ssPetalCanvas" class="ss-hero-petals" aria-hidden="true"></canvas>
-                <div class="ss-hero-frame">
-                    <div class="ss-hero-copy">
-                        <svg class="ss-hero-flourish" viewBox="0 0 240 40" fill="none" aria-hidden="true">
-                            <path d="M18 20H96" stroke="#c8ab6d" stroke-width="0.75"/>
-                            <path d="M144 20H222" stroke="#c8ab6d" stroke-width="0.75"/>
-                            <path d="M48 20c-2-8-14-9-15-1 5 1 11 2 15 1z" fill="#a3b492"/>
-                            <path d="M66 20c-1 7-12 9-13 2 5-1 10-2 13-2z" fill="#8fA07e"/>
-                            <path d="M192 20c2-8 14-9 15-1-5 1-11 2-15 1z" fill="#a3b492"/>
-                            <path d="M174 20c1 7 12 9 13 2-5-1-10-2-13-2z" fill="#8fA07e"/>
-                            <circle cx="30" cy="20" r="1.35" fill="#c8ab6d"/>
-                            <circle cx="210" cy="20" r="1.35" fill="#c8ab6d"/>
-                            <g transform="translate(120 20)">
-                                <ellipse rx="3.2" ry="6.4" fill="#e8b7c1" transform="translate(0 -1.2)"/>
-                                <ellipse rx="3.2" ry="6.4" fill="#f3cdd4" transform="rotate(60) translate(0 -1.2)"/>
-                                <ellipse rx="3.2" ry="6.4" fill="#e8b7c1" transform="rotate(120) translate(0 -1.2)"/>
-                                <ellipse rx="3.2" ry="6.4" fill="#f3cdd4" transform="rotate(180) translate(0 -1.2)"/>
-                                <ellipse rx="3.2" ry="6.4" fill="#e8b7c1" transform="rotate(240) translate(0 -1.2)"/>
-                                <ellipse rx="3.2" ry="6.4" fill="#f3cdd4" transform="rotate(300) translate(0 -1.2)"/>
-                                <circle r="2.35" fill="#c9a15a"/>
-                            </g>
-                        </svg>
-                        <div class="ss-hero-kicker"><div class="ss-atom">The wedding of</div></div>
-                        <div class="ss-hero-names"><div class="ss-atom">Hariharan<br>Agilan</div></div>
-                        <div class="ss-hero-weds"><div class="ss-atom">weds</div></div>
-                        <div class="ss-hero-names-b"><div class="ss-atom">Sharon Belinda<br>Benedict</div></div>
-                        <svg class="ss-hero-flourish ss-hero-flourish--end" viewBox="0 0 240 40" fill="none" aria-hidden="true">
-                            <path d="M18 20H96" stroke="#c8ab6d" stroke-width="0.75"/>
-                            <path d="M144 20H222" stroke="#c8ab6d" stroke-width="0.75"/>
-                            <path d="M48 20c-2-8-14-9-15-1 5 1 11 2 15 1z" fill="#a3b492"/>
-                            <path d="M66 20c-1 7-12 9-13 2 5-1 10-2 13-2z" fill="#8fA07e"/>
-                            <path d="M192 20c2-8 14-9 15-1-5 1-11 2-15 1z" fill="#a3b492"/>
-                            <path d="M174 20c1 7 12 9 13 2-5-1-10-2-13-2z" fill="#8fA07e"/>
-                            <circle cx="30" cy="20" r="1.35" fill="#c8ab6d"/>
-                            <circle cx="210" cy="20" r="1.35" fill="#c8ab6d"/>
-                            <g transform="translate(120 20)">
-                                <ellipse rx="3.2" ry="6.4" fill="#e8b7c1" transform="translate(0 -1.2)"/>
-                                <ellipse rx="3.2" ry="6.4" fill="#f3cdd4" transform="rotate(60) translate(0 -1.2)"/>
-                                <ellipse rx="3.2" ry="6.4" fill="#e8b7c1" transform="rotate(120) translate(0 -1.2)"/>
-                                <ellipse rx="3.2" ry="6.4" fill="#f3cdd4" transform="rotate(180) translate(0 -1.2)"/>
-                                <ellipse rx="3.2" ry="6.4" fill="#e8b7c1" transform="rotate(240) translate(0 -1.2)"/>
-                                <ellipse rx="3.2" ry="6.4" fill="#f3cdd4" transform="rotate(300) translate(0 -1.2)"/>
-                                <circle r="2.35" fill="#c9a15a"/>
-                            </g>
-                        </svg>
-                    </div>
+                <div class="ss-inv-card">
+                    <div class="ss-inv-kicker">The wedding of</div>
+                    <div class="ss-inv-name">Hariharan<br>Agilan</div>
+                    <div class="ss-inv-weds">weds</div>
+                    <div class="ss-inv-name">Sharon Belinda<br>Benedict</div>
                 </div>
                 <div class="ss-hero-scroll">
                     <div class="ss-scroll-label"><div class="ss-atom">Scroll down</div></div>
@@ -1033,8 +1018,11 @@
                     <p class="ss-quote-sub">A bond blessed for seven lifetimes</p>
                 </div>
                 <div class="ss-hero-invite ss-fadein">
-                    <p class="ss-family"><span class="ss-eyebrow">Son of</span>Smt. Mahalakshmi Agilan<br/>&amp; Sri. Agilan Ramaswamy</p>
-                    <p class="ss-family"><span class="ss-eyebrow">Daughter of</span>Smt. Suchitra Benedict<br/>&amp; Dr. Benedict Xavier</p>
+                    <div class="ss-parents">
+                        <p class="ss-family"><span class="ss-eyebrow">Son of</span>Smt. Mahalakshmi Agilan<span class="ss-parent-amp">&amp;</span>Sri. Agilan Ramaswamy</p>
+                        <span class="ss-parents-divider" aria-hidden="true"></span>
+                        <p class="ss-family"><span class="ss-eyebrow">Daughter of</span>Smt. Suchitra Benedict<span class="ss-parent-amp">&amp;</span>Dr. Benedict Xavier</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1202,16 +1190,19 @@
         <!-- ==================== SAVE THE DATE ==================== -->
         <style>
             #ssSaveDate {
+                --wine: #b84a57;
                 text-align: center;
                 padding: clamp(40px, 8svh, 76px) 20px;
-                background: radial-gradient(ellipse at center, #fffaf0, #f9f0e0 74%);
+                background: radial-gradient(ellipse at center, #fbf6ec, #f5ecdc 76%);
+                border-top: 1px solid rgba(200, 171, 109, 0.45);
+                box-shadow: inset 0 0 0 10px #f5ecdc, inset 0 0 0 11px rgba(200, 171, 109, 0.32);
             }
 
             #ssRevealWrap {
                 position: relative;
-                width: min(100%, 420px);
+                width: min(100%, 340px);
                 margin: clamp(24px, 4.5svh, 42px) auto 0;
-                aspect-ratio: 3 / 2;
+                aspect-ratio: 4 / 3;
                 border-radius: 16px;
                 overflow: hidden;
                 background: #fdf7ea;
@@ -1514,10 +1505,13 @@
             }
 
             #ssEvents {
+                --wine: #b84a57;
                 position: relative;
-                background: #f9f0e0;
+                background: #f5ecdc;
                 padding: 62px 20px 70px;
                 overflow: hidden;
+                border-top: 1px solid rgba(200, 171, 109, 0.45);
+                box-shadow: inset 0 0 0 10px #f5ecdc, inset 0 0 0 11px rgba(200, 171, 109, 0.32);
             }
 
             /* ---- marigold garland: the join between countdown and events ---- */
@@ -1660,7 +1654,7 @@
             .ss-muh-wrap {
                 position: relative;
                 width: 100%;
-                aspect-ratio: 1 / 1;
+                aspect-ratio: 9 / 16;
                 overflow: hidden;
                 border-radius: 12px;
                 background: transparent;
