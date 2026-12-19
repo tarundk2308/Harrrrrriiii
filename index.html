@@ -306,7 +306,7 @@
 
             #ssHero {
                 --names-delay: calc(var(--intro-fade) + 0.12s);
-                --names-fade: 1.2s;
+                --reveal-step: 0.32s;
             }
 
             #ssHero .ss-inv-card {
@@ -314,11 +314,21 @@
                 z-index: 3;
                 width: min(100%, 480px);
                 text-align: center;
-                opacity: 0;
-                transition: opacity var(--names-fade) ease-in-out var(--names-delay);
             }
-            .wei-revealed #ssHero .ss-inv-card {
+            #ssHero .ss-inv-card > :nth-child(2) { --order: 1; }
+            #ssHero .ss-inv-card > :nth-child(3) { --order: 2; }
+            #ssHero .ss-inv-card > :nth-child(4) { --order: 3; }
+            #ssHero .ss-inv-card > *,
+            #ssHero .ss-hero-scroll {
+                opacity: 0;
+                transform: translateY(-8px);
+                transition: opacity 0.72s ease-in-out, transform 0.72s var(--ease-out);
+                transition-delay: calc(var(--names-delay) + var(--order, 0) * var(--reveal-step));
+            }
+            .wei-revealed #ssHero .ss-inv-card > *,
+            .wei-revealed #ssHero .ss-hero-scroll {
                 opacity: 1;
+                transform: none;
             }
             #ssHero .ss-inv-kicker {
                 color: #9b6e2a;
@@ -497,12 +507,7 @@
                 position: relative;
                 z-index: 3;
                 gap: 4px;
-                opacity: 0;
-                transition: opacity 0.6s ease-in-out calc(var(--names-delay) + var(--names-fade) + 0.08s);
-            }
-
-            .wei-revealed #ssHero .ss-hero-scroll {
-                opacity: 1;
+                --order: 4;
             }
 
             #ssHero .ss-hero-tail {
@@ -704,6 +709,10 @@
                 text-wrap: balance;
                 color: var(--ink);
             }
+            #ssHero .ss-hero-quote .ss-quote-sub {
+                font-weight: 600;
+                -webkit-text-stroke: 0.3px currentColor;
+            }
             .ss-parents .ss-eyebrow {
                 font-size: clamp(11px, 3.2cqw + 1px, 13px);
                 -webkit-text-stroke: 0.5px currentColor;
@@ -733,7 +742,7 @@
 
             @media (prefers-reduced-motion: reduce) {
                 #ssHero .ss-hero-garden,
-                #ssHero .ss-inv-card,
+                #ssHero .ss-inv-card > *,
                 #ssHero .ss-hero-frame,
                 #ssHero .ss-hero-scroll { opacity: 1; transform: none; transition: none; }
                 #ssHero .ss-hero-copy .ss-atom, #ssHero .ss-hero-flourish, #ssHero .ss-fadein,
@@ -1086,7 +1095,7 @@
             if (!canvas || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
             var PETAL_COLORS = ['#f4a7b9','#f7c5d0','#e8738a','#fce4ec','#f48fb1'];
-            var COUNT = 18;
+            var COUNT = 22;
             var petals = [];
             var W = 0, H = 0;
             var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -2810,7 +2819,7 @@
             var W = 0, H = 0;
             var DPR = Math.min(window.devicePixelRatio || 1, 2);
             var petals = [];
-            var COUNT = 16;
+            var COUNT = 19;
 
             var SHAPES = ['oval','heart','teardrop'];
             var COLORS = [
